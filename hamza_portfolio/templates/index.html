@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% block title %}Hamza Khan | Home{% endblock %}
+
+{% block content %}
+
+<!-- ═══════════════════════  HERO  ═══════════════════════ -->
+<section class="hk-hero d-flex align-items-center" id="hero">
+  <!-- Particle / animated background blobs -->
+  <div class="hk-blob hk-blob-1"></div>
+  <div class="hk-blob hk-blob-2"></div>
+
+  <div class="container position-relative z-1">
+    <div class="row align-items-center gy-5">
+
+      <!-- Text -->
+      <div class="col-lg-7" data-aos="fade-right" data-aos-duration="900">
+        <p class="hk-hero-greeting mb-1">
+          <i class="fa-solid fa-hand-wave text-accent me-2"></i>
+          <span class="text-accent typing-text" id="typingText">Welcome!</span>
+        </p>
+        <h1 class="hk-hero-title">
+          I'm <span class="text-accent">Hamza Khan</span>
+        </h1>
+        <div class="hk-hero-roles mb-4">
+          <span class="hk-role-badge"><i class="fa-solid fa-server me-1"></i>ERP / Odoo Manager</span>
+          <span class="hk-role-badge"><i class="fa-solid fa-brain me-1"></i>AI / ML Developer</span>
+          <span class="hk-role-badge"><i class="fa-solid fa-code me-1"></i>Web Developer</span>
+          <span class="hk-role-badge"><i class="fa-solid fa-laptop me-1"></i>IT Professional</span>
+        </div>
+        <p class="hk-hero-bio lead mb-5">
+          Based in <strong>Swabi, Khyber Pakhtunkhwa, Pakistan</strong>. I combine
+          deep technical expertise in ERP systems, AI/ML, and full-stack development
+          with strong administrative skills to deliver impactful solutions.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{{ url_for('services') }}" class="btn hk-btn-primary btn-lg">
+            <i class="fa-solid fa-eye me-2"></i>View My Work
+          </a>
+          <a href="{{ url_for('contact') }}" class="btn hk-btn-outline btn-lg">
+            <i class="fa-solid fa-paper-plane me-2"></i>Contact Me
+          </a>
+          <a href="https://hamza-khan-profile-summa-yxk50zx.gamma.site/" target="_blank"
+             rel="noopener noreferrer" class="btn hk-btn-ghost btn-lg">
+            <i class="fa-solid fa-globe me-2"></i>Full Profile
+          </a>
+        </div>
+      </div>
+
+      <!-- Avatar / Stats card -->
+      <div class="col-lg-5 text-center" data-aos="fade-left" data-aos-duration="900">
+        <div class="hk-hero-card glass-card mx-auto">
+          <!-- Profile avatar -->
+          <div class="hk-avatar-wrapper mx-auto mb-3">
+            <img src="{{ url_for('static', filename='images/placeholder.png') }}"
+                 alt="Hamza Khan" class="hk-avatar" />
+            <span class="hk-avatar-badge">
+              <i class="fa-solid fa-circle-check"></i>
+            </span>
+          </div>
+          <h4 class="fw-bold mb-0">Hamza Khan</h4>
+          <p class="text-accent small mb-3">ERP · AI/ML · Web Dev</p>
+          <!-- Quick stats -->
+          <div class="row g-2 text-center">
+            <div class="col-4">
+              <div class="hk-stat-box">
+                <span class="hk-stat-number" data-target="5">0</span>+
+                <p class="hk-stat-label mb-0">Years Exp.</p>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="hk-stat-box">
+                <span class="hk-stat-number" data-target="20">0</span>+
+                <p class="hk-stat-label mb-0">Projects</p>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="hk-stat-box">
+                <span class="hk-stat-number" data-target="4">0</span>
+                <p class="hk-stat-label mb-0">Certs</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- END HERO -->
+
+<!-- ═══════════════════════  SKILLS HIGHLIGHTS  ═══════════════════════ -->
+<section class="hk-section py-5" id="skills">
+  <div class="container">
+    <div class="hk-section-header text-center mb-5" data-aos="fade-up">
+      <span class="hk-section-tag">What I Do</span>
+      <h2 class="hk-section-title">Core Skills &amp; Expertise</h2>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+      {% set skills = [
+        ("fa-server",          "#007BFF", "ERP / Odoo",          "Full-cycle ERP management, HR & recruitment modules, e-Office automation."),
+        ("fa-brain",           "#FFD700", "AI / Machine Learning","Fake-news detection, LLM integration, XGBoost, scikit-learn pipelines."),
+        ("fa-code",            "#00D4AA", "Web Development",      "Flask, ASP.NET Core, Jinja2 templates, RESTful APIs, responsive UI."),
+        ("fa-database",        "#FF6B6B", "Linux & SQL",          "Server administration, SQL query optimisation, database management."),
+        ("fa-pen-nib",         "#B388FF", "Content Writing",      "Technical documentation, research papers, blog posts, and reports."),
+        ("fa-palette",         "#FF9F43", "Graphic Design",       "Brand identities, marketing materials, and UI mockups.")
+      ] %}
+
+      {% for icon, color, title, desc in skills %}
+      <div class="col-sm-6 col-lg-4" data-aos="zoom-in" data-aos-delay="{{ loop.index0 * 80 }}">
+        <div class="hk-skill-card glass-card h-100 text-center p-4">
+          <div class="hk-skill-icon mb-3" style="color:{{ color }};">
+            <i class="fa-solid {{ icon }} fa-2x"></i>
+          </div>
+          <h5 class="fw-semibold mb-2">{{ title }}</h5>
+          <p class="text-muted mb-0 small">{{ desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+<!-- END SKILLS -->
+
+<!-- ═══════════════════════  CERTIFICATIONS STRIP  ═══════════════════════ -->
+<section class="hk-cert-strip py-5" id="certifications">
+  <div class="container">
+    <div class="hk-section-header text-center mb-5" data-aos="fade-up">
+      <span class="hk-section-tag">Credentials</span>
+      <h2 class="hk-section-title">Featured Certifications</h2>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+      {% set certs = [
+        ("fa-python",         "#007BFF", "Developing AI Applications with Python and Flask",  "IBM / Coursera"),
+        ("fa-terminal",       "#00D4AA", "Tools of the Trade: Linux and SQL",                 "Google / Coursera"),
+        ("fa-microchip",      "#FFD700", "Introduction to Large Language Models",             "Google / Coursera"),
+        ("fa-file-pen",       "#FF6B6B", "How to Write a Research Paper",                     "Academic")
+      ] %}
+
+      {% for icon, color, title, issuer in certs %}
+      <div class="col-sm-6 col-xl-3" data-aos="flip-up" data-aos-delay="{{ loop.index0 * 100 }}">
+        <div class="hk-cert-card glass-card h-100 p-4 text-center">
+          <div class="hk-cert-icon mb-3" style="color:{{ color }};">
+            <i class="fa-solid {{ icon }} fa-2x"></i>
+          </div>
+          <h6 class="fw-semibold mb-1">{{ title }}</h6>
+          <small class="text-accent">{{ issuer }}</small>
+        </div>
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+<!-- END CERTIFICATIONS STRIP -->
+
+<!-- ═══════════════════════  CTA BANNER  ═══════════════════════ -->
+<section class="hk-cta-banner py-5" data-aos="zoom-in">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-3">Ready to work together?</h2>
+    <p class="lead mb-4 text-muted">
+      I'm open to full-time roles, freelance projects, and research collaborations.
+    </p>
+    <a href="{{ url_for('contact') }}" class="btn hk-btn-primary btn-lg me-3">
+      <i class="fa-solid fa-paper-plane me-2"></i>Get In Touch
+    </a>
+    <a href="{{ url_for('services') }}" class="btn hk-btn-outline btn-lg">
+      <i class="fa-solid fa-list me-2"></i>My Services
+    </a>
+  </div>
+</section>
+<!-- END CTA BANNER -->
+
+{% endblock %}

@@ -1,0 +1,369 @@
+{% extends "base.html" %}
+{% block title %}About | Hamza Khan{% endblock %}
+
+{% block content %}
+
+<!-- ═══════════════════════  PAGE HERO  ═══════════════════════ -->
+<section class="hk-page-hero d-flex align-items-center">
+  <div class="container text-center position-relative z-1" data-aos="fade-up">
+    <span class="hk-section-tag">Who I Am</span>
+    <h1 class="hk-page-hero-title">About <span class="text-accent">Me</span></h1>
+    <p class="lead text-muted">ERP Manager · AI/ML Developer · Web Developer · IT Professional</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════  BIO SECTION  ═══════════════════════ -->
+<section class="hk-section py-5">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+
+      <!-- Avatar -->
+      <div class="col-lg-4 text-center" data-aos="fade-right">
+        <div class="hk-profile-wrapper mx-auto">
+          <img src="{{ url_for('static', filename='images/placeholder.png') }}"
+               alt="Hamza Khan Profile Photo" class="hk-profile-img" />
+        </div>
+        <!-- Quick contact pills -->
+        <div class="mt-4 d-flex flex-wrap gap-2 justify-content-center">
+          <a href="mailto:hamzamarwat46@gmail.com" class="hk-contact-pill">
+            <i class="fa-solid fa-envelope me-1"></i>hamzamarwat46@gmail.com
+          </a>
+          <a href="tel:+923449305001" class="hk-contact-pill">
+            <i class="fa-solid fa-phone me-1"></i>+92 344 930 5001
+          </a>
+          <span class="hk-contact-pill">
+            <i class="fa-solid fa-location-dot me-1"></i>Swabi, KPK, Pakistan
+          </span>
+        </div>
+        <!-- Social -->
+        <div class="mt-3 d-flex justify-content-center gap-3">
+          <a href="https://www.linkedin.com/in/hamzakhanprogrammer" target="_blank"
+             rel="noopener noreferrer" class="hk-social-icon-lg">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="https://github.com/hamzakhan280/nyc_taxi_tip_predictor" target="_blank"
+             rel="noopener noreferrer" class="hk-social-icon-lg">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="https://hamza-khan-profile-summa-yxk50zx.gamma.site/" target="_blank"
+             rel="noopener noreferrer" class="hk-social-icon-lg">
+            <i class="fa-solid fa-globe"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bio text -->
+      <div class="col-lg-8" data-aos="fade-left">
+        <span class="hk-section-tag">My Story</span>
+        <h2 class="hk-section-title mb-3">Professional Summary</h2>
+        <p class="text-muted">
+          I am currently serving as an <strong>Office/IT Assistant in the HR Department at GIK Institute</strong>,
+          where I specialise in <strong>ERP, Odoo, e-Office, and website management</strong>. I combine
+          technical proficiency with creative problem-solving to provide comprehensive administrative
+          support and drive innovative solutions.
+        </p>
+        <p class="text-muted">
+          I am continuously expanding my expertise by learning <strong>Machine Learning and Large Language Models (LLMs)</strong>,
+          while also exploring <strong>Fake News Detection</strong> through advanced AI techniques. My skills include
+          Python programming, Object-Oriented Programming, and Machine Learning.
+        </p>
+        <p class="text-muted mb-4">
+          I am actively seeking full-time opportunities as a <em>Research Assistant, Lecturer</em>,
+          or in <em>MS/PhD programs in Computer Science</em> to further strengthen my academic and research profile.
+        </p>
+
+        <!-- Key info badges -->
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="hk-info-box glass-card p-3">
+              <i class="fa-solid fa-graduation-cap text-accent me-2"></i>
+              <strong>BS &amp; MS Computer Science</strong>
+              <p class="mb-0 small text-muted">Qurtuba University</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="hk-info-box glass-card p-3">
+              <i class="fa-solid fa-building text-accent me-2"></i>
+              <strong>Currently at GIK Institute</strong>
+              <p class="mb-0 small text-muted">ERP · CMS · E-Office (Dec 2023 – Present)</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="hk-info-box glass-card p-3">
+              <i class="fa-solid fa-star text-accent me-2"></i>
+              <strong>4 Professional Certifications</strong>
+              <p class="mb-0 small text-muted">IBM, Google, Coursera</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="hk-info-box glass-card p-3">
+              <i class="fa-solid fa-file-lines text-accent me-2"></i>
+              <strong>Research Publication</strong>
+              <p class="mb-0 small text-muted">ML-based Fake News Classification (In Progress)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════  SKILLS PROGRESS BARS  ═══════════════════════ -->
+<section class="hk-section hk-section-alt py-5">
+  <div class="container">
+    <div class="hk-section-header text-center mb-5" data-aos="fade-up">
+      <span class="hk-section-tag">Proficiency</span>
+      <h2 class="hk-section-title">Technical Skills</h2>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-6" data-aos="fade-right">
+        {% set skills_left = [
+          ("ERP / Odoo Management",        90, "#007BFF"),
+          ("Python & Machine Learning",    80, "#FFD700"),
+          ("Flask Web Development",        85, "#00D4AA"),
+          ("Linux & SQL",                  75, "#FF6B6B")
+        ] %}
+        {% for name, pct, color in skills_left %}
+        <div class="mb-4">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="fw-medium">{{ name }}</span>
+            <span class="text-accent fw-semibold">{{ pct }}%</span>
+          </div>
+          <div class="hk-progress-track">
+            <div class="hk-progress-bar"
+                 data-width="{{ pct }}"
+                 style="background: {{ color }}; width: 0%;">
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-left">
+        {% set skills_right = [
+          ("ASP.NET Core / C#",            70, "#B388FF"),
+          ("GitHub / Version Control",     80, "#FF9F43"),
+          ("Graphic Design",               65, "#FF6B9D"),
+          ("Content Writing",              75, "#43E8D8")
+        ] %}
+        {% for name, pct, color in skills_right %}
+        <div class="mb-4">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="fw-medium">{{ name }}</span>
+            <span class="text-accent fw-semibold">{{ pct }}%</span>
+          </div>
+          <div class="hk-progress-track">
+            <div class="hk-progress-bar"
+                 data-width="{{ pct }}"
+                 style="background: {{ color }}; width: 0%;">
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════  EXPERIENCE TIMELINE  ═══════════════════════ -->
+<section class="hk-section py-5">
+  <div class="container">
+    <div class="hk-section-header text-center mb-5" data-aos="fade-up">
+      <span class="hk-section-tag">Career</span>
+      <h2 class="hk-section-title">Work Experience</h2>
+    </div>
+
+    <div class="hk-timeline" data-aos="fade-up">
+
+      <!-- GIK Institute -->
+      <div class="hk-timeline-item">
+        <div class="hk-timeline-dot" style="background:#007BFF;"></div>
+        <div class="hk-timeline-content glass-card p-4">
+          <span class="hk-timeline-date text-accent">Dec 2023 – Present</span>
+          <h5 class="fw-bold mt-1">ERP | CMS Odoo Management | E-Office | Recruitment</h5>
+          <h6 class="text-muted mb-2">
+            <i class="fa-solid fa-building me-1"></i>
+            GIK Institute of Engineering Sciences and Technology — Topi, Swabi
+          </h6>
+          <p class="mb-0 text-muted">
+            Working as Odoo Manager and Office Assistant in the HR Department, overseeing ERP workflows,
+            CMS management, e-Office automation, and recruitment processes at GIK Institute.
+          </p>
+        </div>
+      </div>
+
+      <!-- GTVC -->
+      <div class="hk-timeline-item">
+        <div class="hk-timeline-dot" style="background:#00D4AA;"></div>
+        <div class="hk-timeline-content glass-card p-4">
+          <span class="hk-timeline-date text-accent">Sep 2022 – Dec 2023</span>
+          <h5 class="fw-bold mt-1">Computer Teacher</h5>
+          <h6 class="text-muted mb-2">
+            <i class="fa-solid fa-chalkboard-teacher me-1"></i>
+            Government Technical Vocational College — Khyber Pakhtunkhwa, Pakistan
+          </h6>
+          <p class="mb-0 text-muted">
+            Developed and delivered engaging lessons covering computer fundamentals.
+            Continuously assessed student progress and adapted curriculum to maximise learning outcomes.
+          </p>
+        </div>
+      </div>
+
+      <!-- PICS -->
+      <div class="hk-timeline-item">
+        <div class="hk-timeline-dot" style="background:#FFD700;"></div>
+        <div class="hk-timeline-content glass-card p-4">
+          <span class="hk-timeline-date text-accent">Sep 2022 – Nov 2023</span>
+          <h5 class="fw-bold mt-1">Compliance Officer &amp; Graphic Designer</h5>
+          <h6 class="text-muted mb-2">
+            <i class="fa-solid fa-shield-halved me-1"></i>
+            PICS — Australia (Remote)
+          </h6>
+          <p class="mb-0 text-muted">
+            Managed regulatory compliance activities and produced branded graphic-design materials
+            for internal and external communications.
+          </p>
+        </div>
+      </div>
+
+      <!-- FBM Solutions -->
+      <div class="hk-timeline-item">
+        <div class="hk-timeline-dot" style="background:#FF6B6B;"></div>
+        <div class="hk-timeline-content glass-card p-4">
+          <span class="hk-timeline-date text-accent">Mar 2021 – Sep 2022</span>
+          <h5 class="fw-bold mt-1">Web Developer (ASP.NET Core)</h5>
+          <h6 class="text-muted mb-2">
+            <i class="fa-solid fa-laptop-code me-1"></i>
+            FBM SOLUTIONS (Pvt) Ltd — Islamabad, Pakistan
+          </h6>
+          <p class="mb-0 text-muted">
+            Designed and developed enterprise web applications using ASP.NET Core and C#.
+            Collaborated with cross-functional teams to deliver full-stack features on schedule.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════  EDUCATION TIMELINE  ═══════════════════════ -->
+<section class="hk-section hk-section-alt py-5">
+  <div class="container">
+    <div class="hk-section-header text-center mb-5" data-aos="fade-up">
+      <span class="hk-section-tag">Academia</span>
+      <h2 class="hk-section-title">Education</h2>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+      <div class="col-md-6" data-aos="fade-right">
+        <div class="hk-edu-card glass-card p-4 h-100">
+          <div class="hk-edu-icon mb-3">
+            <i class="fa-solid fa-user-graduate fa-2x text-accent"></i>
+          </div>
+          <span class="hk-timeline-date text-accent">Nov 2017 – Oct 2021</span>
+          <h5 class="fw-bold mt-1">Bachelor of Science – Computer Science</h5>
+          <h6 class="text-muted">
+            <i class="fa-solid fa-school me-1"></i>Qurtuba University of Science &amp; Technology
+          </h6>
+          <p class="mb-0 text-muted small">
+            Studied core CS subjects including algorithms, data structures, databases,
+            software engineering, and web development.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6" data-aos="fade-left">
+        <div class="hk-edu-card glass-card p-4 h-100">
+          <div class="hk-edu-icon mb-3">
+            <i class="fa-solid fa-book-open fa-2x" style="color:#FFD700;"></i>
+          </div>
+          <span class="hk-timeline-date text-accent">Sep 2022 – Aug 2025</span>
+          <h5 class="fw-bold mt-1">Master of Science – Computer Science</h5>
+          <h6 class="text-muted">
+            <i class="fa-solid fa-school me-1"></i>Qurtuba University of Science &amp; Technology
+          </h6>
+          <p class="mb-0 text-muted small">
+            Focusing on Artificial Intelligence, Machine Learning, NLP,
+            and research in Fake News Detection for the Oil &amp; Gas industry.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════  CERTIFICATIONS  ═══════════════════════ -->
+<section class="hk-section py-5">
+  <div class="container">
+    <div class="hk-section-header text-center mb-5" data-aos="fade-up">
+      <span class="hk-section-tag">Credentials</span>
+      <h2 class="hk-section-title">Certifications</h2>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      {% set certs = [
+        ("fa-python",    "#007BFF", "Developing AI Applications with Python and Flask",  "IBM / Coursera",  "Hands-on experience building AI-powered Flask applications."),
+        ("fa-terminal",  "#00D4AA", "Tools of the Trade: Linux and SQL",                 "Google / Coursera","Linux command-line proficiency and SQL database fundamentals."),
+        ("fa-microchip", "#FFD700", "Introduction to Large Language Models",             "Google / Coursera","Understanding LLM architecture, prompt engineering, and use cases."),
+        ("fa-file-pen",  "#FF6B6B", "How to Write a Research Paper",                     "Academic",         "Formal academic writing, citations, and structured research methodology.")
+      ] %}
+      {% for icon, color, title, issuer, desc in certs %}
+      <div class="col-sm-6 col-xl-3" data-aos="flip-up" data-aos-delay="{{ loop.index0 * 100 }}">
+        <div class="hk-cert-card-full glass-card h-100 p-4 text-center">
+          <div class="mb-3" style="color:{{ color }};">
+            <i class="fa-solid {{ icon }} fa-2x"></i>
+          </div>
+          <h6 class="fw-semibold mb-1">{{ title }}</h6>
+          <small class="text-accent d-block mb-2">{{ issuer }}</small>
+          <p class="text-muted small mb-0">{{ desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════  PUBLICATIONS  ═══════════════════════ -->
+<section class="hk-section hk-section-alt py-5">
+  <div class="container">
+    <div class="hk-section-header text-center mb-5" data-aos="fade-up">
+      <span class="hk-section-tag">Research</span>
+      <h2 class="hk-section-title">Publications</h2>
+    </div>
+
+    <div class="row justify-content-center" data-aos="zoom-in">
+      <div class="col-lg-8">
+        <div class="hk-pub-card glass-card p-4">
+          <div class="d-flex align-items-start gap-3">
+            <div class="hk-pub-icon flex-shrink-0">
+              <i class="fa-solid fa-newspaper fa-2x text-accent"></i>
+            </div>
+            <div>
+              <span class="badge hk-badge-in-progress mb-2">In Progress</span>
+              <h5 class="fw-bold">
+                A Machine Learning-based Fake News Classification for Oil Gas Industry
+                using Diverse News Datasets
+              </h5>
+              <p class="text-muted mb-2">
+                This research explores advanced ML techniques — including transformer-based models
+                and classical classifiers — to automatically detect and categorise fake news
+                specifically within the Oil &amp; Gas sector.
+              </p>
+              <small class="text-muted">
+                <i class="fa-solid fa-calendar me-1"></i>Expected publication: 2025
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}
