@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% block title %}Services | Hamza Khan{% endblock %}
+
+{% block content %}
+
+<!-- ═══════════════════════  PAGE HERO  ═══════════════════════ -->
+<section class="hk-page-hero d-flex align-items-center">
+  <div class="container text-center position-relative z-1" data-aos="fade-up">
+    <span class="hk-section-tag">What I Offer</span>
+    <h1 class="hk-page-hero-title">My <span class="text-accent">Services</span></h1>
+    <p class="lead text-muted">Professional solutions tailored to your needs.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════  SERVICES GRID  ═══════════════════════ -->
+<section class="hk-section py-5">
+  <div class="container">
+
+    <div class="row g-4 justify-content-center">
+
+      {% set services = [
+        (
+          "fa-server",
+          "#007BFF",
+          "ERP & Odoo Management",
+          [
+            "Full-cycle Odoo ERP implementation & customisation",
+            "HR, Recruitment &amp; Payroll module configuration",
+            "E-Office &amp; CMS workflow automation",
+            "Training &amp; ongoing support for end-users",
+            "Data migration and system integration"
+          ],
+          "Request ERP Service"
+        ),
+        (
+          "fa-code",
+          "#00D4AA",
+          "Web Development",
+          [
+            "Flask (Python) back-end applications",
+            "ASP.NET Core / C# enterprise portals",
+            "Responsive, mobile-first front-end (Bootstrap / Tailwind)",
+            "RESTful API design &amp; integration",
+            "Database design (SQL Server, SQLite, PostgreSQL)"
+          ],
+          "Request Web Dev"
+        ),
+        (
+          "fa-brain",
+          "#FFD700",
+          "AI / ML Solutions",
+          [
+            "Fake-news detection models (NLP, transformers)",
+            "LLM integration &amp; prompt engineering",
+            "XGBoost / scikit-learn ML pipelines",
+            "Data preprocessing &amp; feature engineering",
+            "Model deployment via Flask REST APIs"
+          ],
+          "Request AI/ML Service"
+        ),
+        (
+          "fa-chalkboard-teacher",
+          "#B388FF",
+          "Computer Training & Instruction",
+          [
+            "Beginner-to-advanced computer literacy programs",
+            "Python &amp; programming fundamentals",
+            "Microsoft Office Suite mastery",
+            "Web development workshops",
+            "Customised corporate training sessions"
+          ],
+          "Request Training"
+        ),
+        (
+          "fa-headset",
+          "#FF6B6B",
+          "Administrative & IT Support",
+          [
+            "IT helpdesk &amp; troubleshooting",
+            "Software installation &amp; configuration",
+            "Network &amp; system administration (Linux)",
+            "Records &amp; document management",
+            "Compliance &amp; reporting support"
+          ],
+          "Request IT Support"
+        ),
+        (
+          "fa-palette",
+          "#FF9F43",
+          "Content Writing & Graphic Design",
+          [
+            "Technical documentation &amp; user manuals",
+            "Research papers &amp; academic writing",
+            "Blog posts &amp; SEO-optimised content",
+            "Brand identity &amp; logo design",
+            "Marketing materials &amp; infographics"
+          ],
+          "Request Creative Service"
+        )
+      ] %}
+
+      {% for icon, color, title, bullets, cta in services %}
+      <div class="col-md-6 col-xl-4" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 80 }}">
+        <div class="hk-service-card glass-card h-100 p-4">
+          <!-- Icon badge -->
+          <div class="hk-service-icon mb-3" style="color:{{ color }};">
+            <i class="fa-solid {{ icon }} fa-2x"></i>
+          </div>
+
+          <h4 class="fw-bold mb-3">{{ title }}</h4>
+
+          <ul class="hk-service-list mb-4">
+            {% for item in bullets %}
+            <li><i class="fa-solid fa-check-circle me-2" style="color:{{ color }};"></i>{{ item }}</li>
+            {% endfor %}
+          </ul>
+
+          <!-- CTA -->
+          <a href="{{ url_for('contact') }}?service={{ title | urlencode }}"
+             class="btn hk-btn-service mt-auto" style="border-color:{{ color }}; color:{{ color }};">
+            {{ cta }} <i class="fa-solid fa-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════  PROCESS SECTION  ═══════════════════════ -->
+<section class="hk-section hk-section-alt py-5">
+  <div class="container">
+    <div class="hk-section-header text-center mb-5" data-aos="fade-up">
+      <span class="hk-section-tag">How I Work</span>
+      <h2 class="hk-section-title">My Process</h2>
+    </div>
+
+    <div class="row g-4 justify-content-center text-center">
+      {% set steps = [
+        ("fa-comments",     "#007BFF", "1. Consult",     "Understand your goals, requirements, and timeline through a discovery call."),
+        ("fa-diagram-project","#00D4AA","2. Plan",        "Create a detailed project roadmap, milestones, and deliverables list."),
+        ("fa-laptop-code",  "#FFD700", "3. Build",       "Develop the solution iteratively with regular progress updates."),
+        ("fa-magnifying-glass","#FF6B6B","4. Review",    "Test thoroughly and incorporate your feedback before delivery."),
+        ("fa-rocket",       "#B388FF", "5. Deliver",     "Deploy the final product and provide documentation &amp; support.")
+      ] %}
+      {% for icon, color, step, desc in steps %}
+      <div class="col-sm-6 col-lg" data-aos="zoom-in" data-aos-delay="{{ loop.index0 * 100 }}">
+        <div class="hk-process-card glass-card p-4 h-100">
+          <div class="hk-process-icon mb-3" style="color:{{ color }};">
+            <i class="fa-solid {{ icon }} fa-2x"></i>
+          </div>
+          <h6 class="fw-bold">{{ step }}</h6>
+          <p class="text-muted small mb-0">{{ desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════  CTA  ═══════════════════════ -->
+<section class="hk-cta-banner py-5" data-aos="zoom-in">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-3">Have a project in mind?</h2>
+    <p class="lead text-muted mb-4">
+      Let's discuss how I can help you achieve your goals.
+    </p>
+    <a href="{{ url_for('contact') }}" class="btn hk-btn-primary btn-lg">
+      <i class="fa-solid fa-paper-plane me-2"></i>Request a Service
+    </a>
+  </div>
+</section>
+
+{% endblock %}

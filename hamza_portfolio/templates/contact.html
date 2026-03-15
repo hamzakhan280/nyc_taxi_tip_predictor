@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% block title %}Contact | Hamza Khan{% endblock %}
+
+{% block content %}
+
+<!-- ═══════════════════════  PAGE HERO  ═══════════════════════ -->
+<section class="hk-page-hero d-flex align-items-center">
+  <div class="container text-center position-relative z-1" data-aos="fade-up">
+    <span class="hk-section-tag">Get In Touch</span>
+    <h1 class="hk-page-hero-title">Contact <span class="text-accent">Me</span></h1>
+    <p class="lead text-muted">I'm available for freelance work, full-time roles, and research collaborations.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════  CONTACT MAIN  ═══════════════════════ -->
+<section class="hk-section py-5">
+  <div class="container">
+    <div class="row gy-5">
+
+      <!-- Contact Form -->
+      <div class="col-lg-7" data-aos="fade-right">
+        <div class="glass-card p-4 p-md-5">
+          <h3 class="fw-bold mb-4">Send Me a Message</h3>
+
+          <!-- Toast (hidden by default, shown by JS) -->
+          <div id="formToast" class="hk-toast mb-4" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex align-items-center gap-2" id="toastBody"></div>
+          </div>
+
+          <form id="contactForm" novalidate>
+
+            <div class="row g-3">
+              <!-- Name -->
+              <div class="col-sm-6">
+                <label for="contactName" class="form-label fw-medium">
+                  Full Name <span class="text-danger">*</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text hk-input-icon">
+                    <i class="fa-solid fa-user"></i>
+                  </span>
+                  <input type="text" class="form-control hk-input" id="contactName"
+                         name="name" placeholder="Hamza Khan"
+                         required minlength="2" autocomplete="name" />
+                </div>
+                <div class="invalid-feedback">Please enter your name (min 2 characters).</div>
+              </div>
+
+              <!-- Email -->
+              <div class="col-sm-6">
+                <label for="contactEmail" class="form-label fw-medium">
+                  Email Address <span class="text-danger">*</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text hk-input-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                  </span>
+                  <input type="email" class="form-control hk-input" id="contactEmail"
+                         name="email" placeholder="you@example.com"
+                         required autocomplete="email" />
+                </div>
+                <div class="invalid-feedback">Please enter a valid email address.</div>
+              </div>
+
+              <!-- Subject -->
+              <div class="col-12">
+                <label for="contactSubject" class="form-label fw-medium">
+                  Subject <span class="text-danger">*</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text hk-input-icon">
+                    <i class="fa-solid fa-tag"></i>
+                  </span>
+                  <input type="text" class="form-control hk-input" id="contactSubject"
+                         name="subject" placeholder="Project Inquiry / Job Offer / Collaboration..."
+                         required minlength="3" />
+                </div>
+                <div class="invalid-feedback">Please enter a subject (min 3 characters).</div>
+              </div>
+
+              <!-- Message -->
+              <div class="col-12">
+                <label for="contactMessage" class="form-label fw-medium">
+                  Message <span class="text-danger">*</span>
+                </label>
+                <textarea class="form-control hk-input" id="contactMessage" name="message"
+                          rows="6" placeholder="Tell me about your project or inquiry..."
+                          required minlength="10"></textarea>
+                <div class="invalid-feedback">Message must be at least 10 characters.</div>
+                <div class="d-flex justify-content-end mt-1">
+                  <small class="text-muted" id="charCounter">0 / 10 minimum</small>
+                </div>
+              </div>
+
+              <!-- Submit -->
+              <div class="col-12 mt-2">
+                <button type="submit" class="btn hk-btn-primary btn-lg w-100" id="submitBtn">
+                  <span id="btnText">
+                    <i class="fa-solid fa-paper-plane me-2"></i>Send Message
+                  </span>
+                  <span id="btnLoader" class="d-none">
+                    <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                    Sending…
+                  </span>
+                </button>
+              </div>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-lg-5" data-aos="fade-left">
+
+        <!-- Info Cards -->
+        <div class="d-flex flex-column gap-4">
+
+          {% set info = [
+            ("fa-phone",        "#007BFF", "Phone",    "+92 344 930 5001<br>+92 317 626 4091", "tel:+923449305001"),
+            ("fa-envelope",     "#00D4AA", "Email",    "hamzamarwat46@gmail.com",              "mailto:hamzamarwat46@gmail.com"),
+            ("fa-location-dot", "#FFD700", "Address",  "I-10/2 Street 64, House #1669<br>Islamabad / Swabi KPK, Pakistan", None)
+          ] %}
+
+          {% for icon, color, label, value, href in info %}
+          <div class="glass-card p-4 d-flex align-items-center gap-3" data-aos="zoom-in"
+               data-aos-delay="{{ loop.index0 * 100 }}">
+            <div class="hk-info-icon flex-shrink-0" style="color:{{ color }};">
+              <i class="fa-solid {{ icon }} fa-lg"></i>
+            </div>
+            <div>
+              <small class="text-muted d-block">{{ label }}</small>
+              {% if href %}
+              <a href="{{ href }}" class="fw-medium text-white text-decoration-none">
+                {{ value | safe }}
+              </a>
+              {% else %}
+              <span class="fw-medium">{{ value | safe }}</span>
+              {% endif %}
+            </div>
+          </div>
+          {% endfor %}
+
+          <!-- Social links -->
+          <div class="glass-card p-4" data-aos="zoom-in" data-aos-delay="300">
+            <small class="text-muted d-block mb-3">Connect with me</small>
+            <div class="d-flex gap-3">
+              <a href="https://www.linkedin.com/in/hamzakhanprogrammer" target="_blank"
+                 rel="noopener noreferrer" class="hk-social-icon-lg" aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+              <a href="https://github.com/hamzakhan280/nyc_taxi_tip_predictor" target="_blank"
+                 rel="noopener noreferrer" class="hk-social-icon-lg" aria-label="GitHub">
+                <i class="fa-brands fa-github"></i>
+              </a>
+              <a href="https://hamza-khan-profile-summa-yxk50zx.gamma.site/" target="_blank"
+                 rel="noopener noreferrer" class="hk-social-icon-lg" aria-label="Website">
+                <i class="fa-solid fa-globe"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Location placeholder -->
+          <div class="glass-card p-0 overflow-hidden rounded-4" data-aos="zoom-in"
+               data-aos-delay="400">
+            <div class="hk-map-placeholder d-flex align-items-center justify-content-center">
+              <div class="text-center">
+                <i class="fa-solid fa-map-location-dot fa-3x text-accent mb-2"></i>
+                <p class="mb-0 fw-medium">Swabi District, KPK, Pakistan</p>
+                <small class="text-muted">I-10/2 Street 64, House #1669</small>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Pre-fill the Subject if passed from services page
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const service = params.get("service");
+  if (service) {
+    const subjectEl = document.getElementById("contactSubject");
+    if (subjectEl) subjectEl.value = "Service Inquiry: " + decodeURIComponent(service);
+  }
+})();
+</script>
+{% endblock %}
