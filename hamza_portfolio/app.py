@@ -79,4 +79,7 @@ def contact_submit():
 # ──────────────────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
-    app.run(debug=True, host="0.0.0.0", port=5001)
+    import os
+    # Enable debug mode only when FLASK_DEBUG env var is set to "1"
+    debug = os.environ.get("FLASK_DEBUG", "0") == "1"
+    app.run(debug=debug, host="0.0.0.0", port=5001)
